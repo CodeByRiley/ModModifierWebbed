@@ -113,6 +113,14 @@ namespace ModModWebbed.API {
             }
         }
 
+        internal static bool HasActive<T>() where T : IModifierBehaviour {
+            var scope = Current;
+            if (ReferenceEquals(scope, null) || !scope.InActiveWave()) return false;
+            foreach (var entry in scope._entries)
+                if (entry.Mod.levelInSurvival > 0 && entry.Behaviour is T) return true;
+            return false;
+        }
+
         internal static float MovementValue(float value, SpiderController spider,
                                             Func<IMovementModifier, SpiderController, float, int, float> apply,
                                             bool positive = false) {

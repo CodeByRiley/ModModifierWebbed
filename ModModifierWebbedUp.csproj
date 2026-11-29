@@ -9,15 +9,15 @@
     <Version>1.0.0</Version>
 
     <!-- Description -->
-    <Description>Modifier Modifier but for Silk!</Description>
+    <Description>ModifierModifier is back! This time as an extensible modding API that lets you create your own custom modifiers for SpiderHeck and seamlessly integrate them into the game!</Description>
 
     <!-- Author -->
     <Authors>CodeByRiley</Authors>
 
     <!-- Repository (Optional) -->
-    <RepositoryUrl>https://github.com/SilkModding/SilkTemplateMod</RepositoryUrl>
+    <RepositoryUrl>https://github.com/CodeByRiley/ModModifierWebbed</RepositoryUrl>
     <RepositoryType>Git</RepositoryType>
-
+    <PackageLicenseExpression>WTFPL</PackageLicenseExpression>
     <!-- You won't need to change this stuff -->
 
     <!-- Output Type -->

@@ -1,0 +1,12 @@
+{
+  "en": {
+    "Title": "Ricochet",
+    "Description": "Player rail shots can bounce once more.",
+    "DescriptionPlus": "Allows a second bounce."
+  },
+  "de": {
+    "Title": "Querschläger",
+    "Description": "Railgeschosse von Spielern können einmal zusätzlich abprallen.",
+    "DescriptionPlus": "Erlaubt einen zweiten Abpraller."
+  }
+}

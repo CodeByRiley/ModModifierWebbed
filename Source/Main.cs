@@ -34,6 +34,12 @@ namespace ModModWebbed {
                 _harmony.PatchAll(typeof(MovementPatches.JumpForce));
                 _harmony.PatchAll(typeof(WeaponValues));
                 _harmony.PatchAll(typeof(WeaponCapacity));
+                _harmony.PatchAll(typeof(ProjectileLaunch));
+                _harmony.PatchAll(typeof(RailReflections));
+                _harmony.PatchAll(typeof(BurstCount));
+                _harmony.PatchAll(typeof(WebPatches.Range));
+                _harmony.PatchAll(typeof(WebPatches.Pull));
+                _harmony.PatchAll(typeof(WebPatches.Cooldown));
                 _harmony.PatchAll(typeof(PerkChoices));
                 _harmony.PatchAll(typeof(DamagePatches));
                 _harmony.PatchAll(typeof(MenuVersionHint));
@@ -41,6 +47,9 @@ namespace ModModWebbed {
                 new DeepPockets().Register();
                 new Overclocked().Register();
                 new Superconductor().Register();
+                new BulletTime().Register();
+                new Ricochet().Register();
+                new ElasticWebbing().Register();
                 ModifierRuntime.Available = true;
             }
             catch {

@@ -1,0 +1,12 @@
+{
+  "en": {
+    "Title": "Bullet Time",
+    "Description": "Player projectiles launch more slowly.",
+    "DescriptionPlus": "Further reduces launch speed."
+  },
+  "de": {
+    "Title": "Zeitlupe",
+    "Description": "Projektile von Spielern starten langsamer.",
+    "DescriptionPlus": "Verringert die Startgeschwindigkeit weiter."
+  }
+}
