@@ -62,6 +62,8 @@ namespace ModModWebbed.API {
                     return value;
             }
 
+            if (locale != null && locale.TryGetValue("en", out var english) && english != null)
+                return selector(english) ?? fallback ?? string.Empty;
             return fallback ?? string.Empty;
         }
         

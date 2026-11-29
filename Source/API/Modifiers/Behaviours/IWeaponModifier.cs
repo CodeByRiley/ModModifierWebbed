@@ -1,6 +1,6 @@
 namespace ModModWebbed.API {
     public enum WeaponProperty {
-        AmmoCapacity, AmmoConsumption, FireCooldown, ReloadDuration, RecoilForce, ChargeDuration, BeamDuration
+        AmmoCapacity, AmmoConsumption, FireCooldown, ReloadDuration, RecoilForce, ChargeDuration, BeamDuration, FuseDuration
     }
 
     public interface IWeaponModifier : IModifierBehaviour {

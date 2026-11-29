@@ -31,10 +31,12 @@ namespace ModModWebbed.Source.Patches {
                     if (!ctx.PlayerFired && (!(ctx.Shooter is EnemyWeaponManager) || !(effect is IEnemyProjectileModifier)))
                         return current;
                     float next = effect.ModifyProjectileValue(ctx, current, level);
+                    if (next == current) return current;
                     if (float.IsNaN(next) || float.IsInfinity(next) || next < 0) return current;
                     switch (ctx.Property) {
                         case ProjectileProperty.BounceCount: return Mathf.Clamp(Mathf.RoundToInt(Mathf.Min(next, 2)), 0, 2);
                         case ProjectileProperty.BurstCount: return Mathf.Clamp(Mathf.RoundToInt(Mathf.Min(next, 32)), 1, 32);
+                        case ProjectileProperty.SpreadAngle: return Mathf.Min(next, 360f);
                         case ProjectileProperty.SizeMultiplier: return Mathf.Clamp(next, 0.05f, 8f);
                         default: return next;
                     }
@@ -112,6 +114,17 @@ namespace ModModWebbed.Source.Patches {
             }
             if (clones == 0 || launches != 1) throw new InvalidOperationException($"Unexpected projectile launch in {original}.");
         }
+    }
+
+    [HarmonyPatch(typeof(ClusterMine), "CalculateAngle")]
+    internal static class ClusterSpread {
+        private static void Prefix(ClusterMine __instance, float ___delayBetweenObjects, ref float ___spreadAngle, out float __state) {
+            __state = ___spreadAngle;
+            // InstantExplode uses the reciprocal of this angle. Only the timed sequence uses degrees directly.
+            if (___delayBetweenObjects > 0 && __instance.owner)
+                ___spreadAngle = ProjectileLaunch.Value(__instance, __instance.owner, null, ProjectileProperty.SpreadAngle, ___spreadAngle);
+        }
+        private static void Finalizer(ref float ___spreadAngle, float __state) => ___spreadAngle = __state;
     }
 
     [HarmonyPatch(typeof(RailShot), "MirrorLasers")]

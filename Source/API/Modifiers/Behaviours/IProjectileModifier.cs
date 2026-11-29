@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace ModModWebbed.API {
     public enum ProjectileProperty {
-        LaunchImpulse, LaunchSpeed, Lifetime, SizeMultiplier, HitForce, BounceCount, BurstCount
+        LaunchImpulse, LaunchSpeed, Lifetime, SizeMultiplier, HitForce, BounceCount, BurstCount, SpreadAngle
     }
 
     public readonly struct ProjectileContext {

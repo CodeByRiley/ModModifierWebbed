@@ -10,6 +10,20 @@ namespace ModModWebbed.API {
         private ModifierManager _manager;
         private bool _closed;
         private bool _dispatching;
+        private bool _sessionEnded;
+
+        internal void SessionStarted(SurvivalMode mode) {
+            _sessionEnded = false;
+            NotifyActive<ISurvivalSessionLifecycle, SurvivalMode>(mode,
+                (effect, session, level) => effect.OnSessionStarted(session, level));
+        }
+
+        internal void SessionEnding(SurvivalMode mode) {
+            if (_sessionEnded || !InActiveWave()) return;
+            _sessionEnded = true;
+            NotifyActive<ISurvivalSessionLifecycle, SurvivalMode>(mode,
+                (effect, session, level) => effect.OnSessionEnded(session, level));
+        }
         private readonly List<Entry> _entries = new List<Entry>();
         private readonly Queue<Change> _pending = new Queue<Change>();
 
@@ -19,6 +33,7 @@ namespace ModModWebbed.API {
             internal IModifierBehaviour Behaviour;
             internal int Wave;
             internal int Versus;
+            internal int ActiveLevel;
         }
 
         private struct Change {
@@ -26,6 +41,7 @@ namespace ModModWebbed.API {
             internal GameMode Mode;
             internal int OldLevel;
             internal int NewLevel;
+            internal bool Lifecycle;
         }
 
         internal static ModifierRuntime ForRegistration(ModifierData data) {
@@ -76,7 +92,7 @@ namespace ModModWebbed.API {
                 Current.Capture();
         }
 
-        private bool InActiveWave() {
+        internal bool InActiveWave() {
             return !_closed && ReferenceEquals(_manager, ModifierManager.instance)
                             && SurvivalMode.instance != null && SurvivalMode.instance.GameModeActive()
                             && (VersusMode.instance == null || !VersusMode.instance.GameModeActive());
@@ -174,7 +190,10 @@ namespace ModModWebbed.API {
             return count;
         }
 
-        internal static bool AllowDamage(HealthSystem target, ref Vector3 force, ref Vector3 point, ref bool stun) {
+        private static bool Finite(Vector3 v) => Finite(v.x) && Finite(v.y) && Finite(v.z);
+        private static bool Finite(float v) => !float.IsNaN(v) && !float.IsInfinity(v);
+
+        internal static bool AllowDamage(HealthSystem target, Component source, bool shielded, bool immune, ref Vector3 force, ref Vector3 point, ref bool stun) {
             var scope = Current;
             if (ReferenceEquals(scope, null) || !scope.InActiveWave())
                 return true;
@@ -186,12 +205,13 @@ namespace ModModWebbed.API {
                     continue;
                 try {
                     if (entry.Behaviour is IDamageModifier contextual) {
-                        var context = new DamageContext { Force = force, Point = point, Stun = stun };
+                        var context = new DamageContext { Force = force, Point = point, Stun = stun,
+                            Source = source, Shielded = shielded, Immune = immune };
                         contextual.ModifyDamage(target, context, level);
                         if (context.Cancelled)
                             return false;
-                        force = context.Force;
-                        point = context.Point;
+                        if (Finite(context.Force)) force = context.Force;
+                        if (Finite(context.Point)) point = context.Point;
                         stun = context.Stun;
                     }
                 }
@@ -208,10 +228,29 @@ namespace ModModWebbed.API {
             Dispatch();
         }
 
+        internal static void NotifyActive<T, TArg>(TArg argument, Action<T, TArg, int> callback)
+            where T : IModifierBehaviour {
+            var scope = Current;
+            if (ReferenceEquals(scope, null) || !scope.InActiveWave()) return;
+            scope.Capture();
+            scope.Dispatch();
+            int count = scope._entries.Count;
+            for (int i = 0; i < count && !scope._closed; ++i) {
+                var entry = scope._entries[i];
+                int level = entry.Mod.levelInSurvival;
+                if (level <= 0 || !(entry.Behaviour is T behaviour)) continue;
+                try { callback(behaviour, argument, level); }
+                catch (Exception error) { Debug.LogException(error); }
+            }
+        }
+
         private void Capture() {
             if (_closed)
                 return;
+            bool active = InActiveWave();
             foreach (var entry in _entries) {
+                if (entry.Behaviour is IModifierLifecycle)
+                    Record(entry, GameMode.Wave, ref entry.ActiveLevel, active ? entry.Mod.levelInSurvival : 0, true);
                 if (entry.Notify == null)
                     continue;
                 Record(entry, GameMode.Wave, ref entry.Wave, entry.Mod.levelInSurvival);
@@ -219,10 +258,10 @@ namespace ModModWebbed.API {
             }
         }
 
-        private void Record(Entry entry, GameMode mode, ref int previous, int level) {
+        private void Record(Entry entry, GameMode mode, ref int previous, int level, bool lifecycle = false) {
             if (previous == level)
                 return;
-            _pending.Enqueue(new Change { Entry = entry, Mode = mode, OldLevel = previous, NewLevel = level });
+            _pending.Enqueue(new Change { Entry = entry, Mode = mode, OldLevel = previous, NewLevel = level, Lifecycle = lifecycle });
             previous = level;
         }
 
@@ -235,7 +274,17 @@ namespace ModModWebbed.API {
                 while (_pending.Count > 0 && (_closed || remaining-- > 0)) {
                     var change = _pending.Dequeue();
                     try {
-                        change.Entry.Notify(change.Entry.Mod, change.Mode, change.OldLevel, change.NewLevel);
+                        if (change.Lifecycle) {
+                            var behaviour = (IModifierLifecycle)change.Entry.Behaviour;
+                            if (change.OldLevel == 0) {
+                                try { behaviour.OnEnabled(change.NewLevel); }
+                                catch (Exception error) { Debug.LogException(error); }
+                            }
+                            try { behaviour.OnLevelChanged(change.OldLevel, change.NewLevel); }
+                            finally { if (change.NewLevel == 0) behaviour.OnDisabled(); }
+                        } else {
+                            change.Entry.Notify(change.Entry.Mod, change.Mode, change.OldLevel, change.NewLevel);
+                        }
                     }
                     catch (Exception error) {
                         Debug.LogException(error);
@@ -258,9 +307,13 @@ namespace ModModWebbed.API {
         private void Detach() {
             if (_closed)
                 return;
+            SessionEnding(SurvivalMode.instance);
+            if (_closed) return; // A session observer can trigger its own network transition.
             _closed = true;
             foreach (var entry in _entries) {
                 var mod = entry.Mod;
+                if (entry.Behaviour is IModifierLifecycle)
+                    Record(entry, GameMode.Wave, ref entry.ActiveLevel, 0, true);
                 ModifierBindings.Instances(_manager).Remove(mod);
                 ModifierBindings.Definitions(_manager).Remove(mod.data);
                 if (entry.Notify != null) {

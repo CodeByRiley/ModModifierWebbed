@@ -9,8 +9,9 @@ namespace ModModWebbed.Source.Patches {
         // Each entry identifies a native use site. In particular, an RPC field read occurs
         // inside the receiving branch, so a local host transforms a shot only when executed.
         private sealed class Site {
-            internal readonly Dictionary<FieldInfo, WeaponProperty> Fields = new();
+            internal readonly Dictionary<int, WeaponProperty> Fields = new();
             internal bool SpendsAmmo;
+            internal FieldInfo CapturedWeapon;
         }
 
         private static readonly Dictionary<MethodBase, Site> Sites = new();
@@ -27,7 +28,7 @@ namespace ModModWebbed.Source.Patches {
             var field = AccessTools.Field(typeof(T), name);
             if (field?.FieldType != typeof(float))
                 throw new MissingFieldException(typeof(T).Name, name);
-            At(typeof(T), method).Fields.Add(field, property);
+            At(typeof(T), method).Fields.Add(field.MetadataToken, property);
         }
 
         private static IEnumerable<MethodBase> TargetMethods() {
@@ -48,6 +49,19 @@ namespace ModModWebbed.Source.Patches {
             Field<DeathRay>("Fire", "recoil", WeaponProperty.RecoilForce);
             Field<KhepriStaff>("LaunchProjectile", "recoil", WeaponProperty.RecoilForce);
             Field<Shotgun>("ShootClientRpc", "recoil", WeaponProperty.RecoilForce);
+
+            Field<Grenade>("ArmClientRpc", "armTime", WeaponProperty.FuseDuration);
+
+            var coroutine = AccessTools.EnumeratorMoveNext(AccessTools.DeclaredMethod(typeof(AutoShotgun), "ShootCoroutine"));
+            var burst = new Site {
+                SpendsAmmo = true,
+                CapturedWeapon = coroutine.DeclaringType.GetFields(AccessTools.allDeclared)
+                    .Single(field => field.FieldType == typeof(AutoShotgun))
+            };
+            burst.Fields.Add(AccessTools.Field(typeof(AutoShotgun), "timeBetweenRounds").MetadataToken, WeaponProperty.FireCooldown);
+            burst.Fields.Add(AccessTools.Field(typeof(Shotgun), "cooldown").MetadataToken, WeaponProperty.ReloadDuration);
+            burst.Fields.Add(AccessTools.Field(typeof(Shotgun), "recoil").MetadataToken, WeaponProperty.RecoilForce);
+            Sites.Add(coroutine, burst);
 
             At(typeof(ProjectileLauncher), "Shoot").SpendsAmmo = true;
             At(typeof(BurstProjectileLauncher), "LaunchProjectile").SpendsAmmo = true;
@@ -75,7 +89,7 @@ namespace ModModWebbed.Source.Patches {
             MethodBase original, ILGenerator generator) {
             var code = instructions.ToList();
             var site = Sites[original];
-            var matched = new HashSet<FieldInfo>();
+            var matched = new HashSet<int>();
             bool spent = false;
             LocalBuilder beamDuration = null;
             for (int i = 0; i < code.Count; ++i) {
@@ -83,8 +97,8 @@ namespace ModModWebbed.Source.Patches {
                 yield return instruction;
                 WeaponProperty property;
                 if (instruction.opcode == OpCodes.Ldfld && instruction.operand is FieldInfo field &&
-                    site.Fields.TryGetValue(field, out property)) {
-                    matched.Add(field);
+                    field.Module == typeof(Weapon).Module && site.Fields.TryGetValue(field.MetadataToken, out property)) {
+                    matched.Add(field.MetadataToken);
                     if (property == WeaponProperty.BeamDuration && beamDuration != null) {
                         // The two deadlines in LaserCannon.Use must share the same duration.
                         yield return new CodeInstruction(OpCodes.Pop);
@@ -97,6 +111,8 @@ namespace ModModWebbed.Source.Patches {
                     spent = true;
                 } else continue;
                 yield return new CodeInstruction(OpCodes.Ldarg_0);
+                if (site.CapturedWeapon != null)
+                    yield return new CodeInstruction(OpCodes.Ldfld, site.CapturedWeapon);
                 yield return new CodeInstruction(OpCodes.Ldc_I4, (int)property);
                 yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(WeaponValues), nameof(Apply)));
                 if (property == WeaponProperty.BeamDuration) {
