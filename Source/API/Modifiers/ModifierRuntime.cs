@@ -32,13 +32,17 @@ namespace ModModWebbed.API {
             var manager = ModifierManager.instance;
             if (!Available || manager == null || ModifierBindings.Instances(manager) == null)
                 throw new InvalidOperationException("Register after Silk initialization and ModifierManager.Awake.");
-            if (NetworkTransitions != 0 || !ModifierBindings.IsLocalSession || ModifierBindings.PreviousState(manager) != null)
-                throw new InvalidOperationException("Custom modifiers require an offline or local-only host with no pending network restore.");
+            if (NetworkTransitions != 0 || !ModifierBindings.IsLocalSession ||
+                ModifierBindings.PreviousState(manager) != null)
+                throw new InvalidOperationException(
+                    "Custom modifiers require an offline or local-only host with no pending network restore.");
             if (data.versus || data.mapEditor || data.customTiers)
-                throw new NotSupportedException("Custom registration supports wave modifiers only. Profiles, maps and tiers use built-in serialization IDs.");
+                throw new NotSupportedException(
+                    "Custom registration supports wave modifiers only. Profiles, maps and tiers use built-in serialization IDs.");
             if (!data.survival)
                 throw new InvalidOperationException("Enable survival before registering a wave modifier.");
-            if (manager.GetModId(data.key) >= 0 || ModifierBindings.Definitions(manager).Exists(def => def.key == data.key))
+            if (manager.GetModId(data.key) >= 0 ||
+                ModifierBindings.Definitions(manager).Exists(def => def.key == data.key))
                 throw new InvalidOperationException($"Modifier '{data.key}' already exists.");
 
             if (Current != null && Current._manager != manager)
@@ -47,6 +51,7 @@ namespace ModModWebbed.API {
                 Current = manager.gameObject.AddComponent<ModifierRuntime>();
                 Current._manager = manager;
             }
+
             return Current;
         }
 
@@ -58,7 +63,8 @@ namespace ModModWebbed.API {
             try {
                 instances.Add(mod);
                 _entries.Add(entry);
-            } catch {
+            }
+            catch {
                 instances.Remove(mod);
                 definitions.Remove(mod.data);
                 throw;
@@ -72,8 +78,8 @@ namespace ModModWebbed.API {
 
         private bool InActiveWave() {
             return !_closed && ReferenceEquals(_manager, ModifierManager.instance)
-                && SurvivalMode.instance != null && SurvivalMode.instance.GameModeActive()
-                && (VersusMode.instance == null || !VersusMode.instance.GameModeActive());
+                            && SurvivalMode.instance != null && SurvivalMode.instance.GameModeActive()
+                            && (VersusMode.instance == null || !VersusMode.instance.GameModeActive());
         }
 
         private bool _readingNativeLevel;
@@ -81,7 +87,7 @@ namespace ModModWebbed.API {
         internal static int NativeLevel(ModifierManager manager, string key, int result) {
             var scope = Current;
             if (ReferenceEquals(scope, null) || !ReferenceEquals(scope._manager, manager)
-                || scope._readingNativeLevel || !scope.InActiveWave())
+                                             || scope._readingNativeLevel || !scope.InActiveWave())
                 return result;
 
             scope._readingNativeLevel = true;
@@ -94,18 +100,29 @@ namespace ModModWebbed.API {
                         continue;
                     try {
                         result = Math.Max(0, effect.ModifyNativeLevel(key, result, level));
-                    } catch (Exception error) {
+                    }
+                    catch (Exception error) {
                         Debug.LogException(error);
                     }
                 }
+
                 return result;
-            } finally {
+            }
+            finally {
                 scope._readingNativeLevel = false;
             }
         }
 
         internal static float MovementValue(float value, SpiderController spider,
-            Func<IMovementModifier, SpiderController, float, int, float> apply, bool positive = false) {
+                                            Func<IMovementModifier, SpiderController, float, int, float> apply,
+                                            bool positive = false) {
+            return Transform(value, spider, apply, positive);
+        }
+
+        internal static float Transform<TBehaviour, TContext>(float value, TContext context,
+                                                              Func<TBehaviour, TContext, float, int, float> apply,
+                                                              bool positive = false)
+            where TBehaviour : IModifierBehaviour {
             var scope = Current;
             if (ReferenceEquals(scope, null) || !scope.InActiveWave())
                 return value;
@@ -113,16 +130,18 @@ namespace ModModWebbed.API {
             for (int i = 0; i < count && !scope._closed; ++i) {
                 var entry = scope._entries[i];
                 int level = entry.Mod.levelInSurvival;
-                if (level <= 0 || !(entry.Behaviour is IMovementModifier movement))
+                if (level <= 0 || !(entry.Behaviour is TBehaviour behaviour))
                     continue;
                 try {
-                    float next = apply(movement, spider, value, level);
+                    float next = apply(behaviour, context, value, level);
                     if (next >= 0 && (!positive || next > 0) && !float.IsInfinity(next))
                         value = next;
-                } catch (Exception error) {
+                }
+                catch (Exception error) {
                     Debug.LogException(error);
                 }
             }
+
             return value;
         }
 
@@ -138,10 +157,12 @@ namespace ModModWebbed.API {
                 try {
                     // The HUD scales each card by 1.45 - 0.15 * count.
                     count = Math.Max(1, Math.Min(9, effect.ModifyChoiceCount(count, entry.Mod.levelInSurvival)));
-                } catch (Exception error) {
+                }
+                catch (Exception error) {
                     Debug.LogException(error);
                 }
             }
+
             return count;
         }
 
@@ -165,10 +186,12 @@ namespace ModModWebbed.API {
                         point = context.Point;
                         stun = context.Stun;
                     }
-                } catch (Exception error) {
+                }
+                catch (Exception error) {
                     Debug.LogException(error);
                 }
             }
+
             return true;
         }
 
@@ -205,11 +228,13 @@ namespace ModModWebbed.API {
                     var change = _pending.Dequeue();
                     try {
                         change.Entry.Notify(change.Entry.Mod, change.Mode, change.OldLevel, change.NewLevel);
-                    } catch (Exception error) {
+                    }
+                    catch (Exception error) {
                         Debug.LogException(error);
                     }
                 }
-            } finally {
+            }
+            finally {
                 _dispatching = false;
             }
         }
@@ -236,13 +261,16 @@ namespace ModModWebbed.API {
                     Record(entry, GameMode.Wave, ref entry.Wave, 0);
                     Record(entry, GameMode.Versus, ref entry.Versus, 0);
                 }
+
                 mod.levelInSurvival = mod.levelInVersus = 0;
                 // UI cards may still hold this definition until Unity releases unused assets.
             }
+
             _entries.Clear();
             if (ReferenceEquals(Current, this)) {
                 Current = null;
             }
+
             Dispatch();
         }
     }

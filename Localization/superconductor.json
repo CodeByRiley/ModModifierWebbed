@@ -1,0 +1,12 @@
+{
+  "en": {
+    "Title": "Superconductor",
+    "Description": "Player laser cannon beams last 25% longer.",
+    "DescriptionPlus": "Adds another 25% of beam duration."
+  },
+  "de": {
+    "Title": "Supraleiter",
+    "Description": "Laserkanonen von Spielern strahlen 25 % länger.",
+    "DescriptionPlus": "Verlängert die Strahldauer um weitere 25 %."
+  }
+}

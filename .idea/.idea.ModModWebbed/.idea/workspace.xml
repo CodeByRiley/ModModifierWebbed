@@ -11,14 +11,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="06394e82-ac98-4baa-a99c-4c92d458dd20" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Source/Patches/MovementPatches.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Main.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Main.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/setup.ps1" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.ModModWebbed/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ModModWebbed/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ModModifierWebbedUp.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/ModModifierWebbedUp.csproj" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TemplateMod.csproj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/Assembly-CSharp-firstpass.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lib/Assembly-CSharp-firstpass.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/Assembly-CSharp.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lib/Assembly-CSharp.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/Silk.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lib/Silk.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/Unity.Netcode.Runtime.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lib/Unity.Netcode.Runtime.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/API/Modifiers/ModifierRuntime.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Source/API/Modifiers/ModifierRuntime.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/Main.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Main.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -32,6 +31,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="JSON File" />
+        <option value="PowerShell File" />
       </list>
     </option>
   </component>
@@ -59,61 +59,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000000000000042" />
-      <entry key="S5" value="1.000001787283594" />
-      <entry key="S10" value="1.0013369137686714" />
-      <entry key="S30" value="1.1156454879742959" />
-      <entry key="S60" value="1.5424887307729147" />
-      <entry key="M2" value="3.1228777647896795" />
-      <entry key="M5" value="9.33418156668169" />
-      <entry key="M10" value="25.34417277946281" />
-      <entry key="M15" value="43.99259767628883" />
-      <entry key="M30" value="88.81206983616255" />
-      <entry key="H1" value="133.76676840941437" />
-      <entry key="H2" value="166.4701169649516" />
-      <entry key="H4" value="186.32671891703012" />
-      <entry key="D1" value="205.0079643958903" />
-      <entry key="W1" value="208.4242429801985" />
+      <entry key="MS100" value="1.0001290305225294" />
+      <entry key="MS500" value="1.166777896209721" />
+      <entry key="S2" value="1.6390496816015259" />
+      <entry key="S5" value="1.8360145813034325" />
+      <entry key="S10" value="1.9145236924670037" />
+      <entry key="S30" value="2.19841169423918" />
+      <entry key="S60" value="4.5849915742450555" />
+      <entry key="M2" value="17.305537842143043" />
+      <entry key="M5" value="62.50767988146249" />
+      <entry key="M10" value="105.36927956125405" />
+      <entry key="M15" value="131.49960821259845" />
+      <entry key="M30" value="186.18322706200857" />
+      <entry key="H1" value="249.75116311920246" />
+      <entry key="H2" value="303.9914519853763" />
+      <entry key="H4" value="340.3416048032855" />
+      <entry key="D1" value="376.89449764247405" />
+      <entry key="W1" value="383.82459673019724" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.772976015038289E-286" />
-      <entry key="MS500" value="7.737296195472648E-58" />
-      <entry key="S2" value="5.274087195875592E-15" />
-      <entry key="S5" value="1.9447282478079854E-6" />
-      <entry key="S10" value="0.0013945985781293768" />
-      <entry key="S30" value="0.12259355587299864" />
-      <entry key="S60" value="0.5770651638117225" />
-      <entry key="M2" value="1.7670728013184622" />
-      <entry key="M5" value="4.090110712233254" />
-      <entry key="M10" value="6.865195950974494" />
-      <entry key="M15" value="9.92772915720876" />
-      <entry key="M30" value="17.95620762471136" />
-      <entry key="H1" value="26.641760567180516" />
-      <entry key="H2" value="33.21646870214017" />
-      <entry key="H4" value="37.28841153667729" />
-      <entry key="D1" value="41.16601962597428" />
-      <entry key="W1" value="41.879606444155826" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="1.4242837776053565E-133" />
+      <entry key="S10" value="3.774140127078826E-67" />
+      <entry key="S30" value="7.929708869702863E-23" />
+      <entry key="S60" value="1.4676403998616934E-11" />
+      <entry key="M2" value="8.911521157317476E-6" />
+      <entry key="M5" value="0.03110384104851978" />
+      <entry key="M10" value="0.5986767849440571" />
+      <entry key="M15" value="1.9522836050674612" />
+      <entry key="M30" value="7.9627138992725035" />
+      <entry key="H1" value="17.741329733543168" />
+      <entry key="H2" value="27.105978114491926" />
+      <entry key="H4" value="33.68446816210935" />
+      <entry key="D1" value="40.47450182837212" />
+      <entry key="W1" value="41.77837460990824" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9201876506248751" />
-      <entry key="MS500" value="0.9835020740262483" />
-      <entry key="S2" value="0.9958497530944663" />
-      <entry key="S5" value="0.9983413533852253" />
-      <entry key="S10" value="1.0018227262401" />
-      <entry key="S30" value="1.2353034454964236" />
-      <entry key="S60" value="2.1098281877545375" />
-      <entry key="M2" value="4.87068050785429" />
-      <entry key="M5" value="13.403696161169774" />
-      <entry key="M10" value="32.19098122709886" />
-      <entry key="M15" value="53.902275228684175" />
-      <entry key="M30" value="106.75192277609608" />
-      <entry key="H1" value="160.39649606913673" />
-      <entry key="H2" value="199.6791318835889" />
-      <entry key="H4" value="223.6109619548645" />
-      <entry key="D1" value="246.1732195284618" />
-      <entry key="W1" value="250.30373838223963" />
+      <entry key="MS100" value="0.9593870387039334" />
+      <entry key="MS500" value="1.1568840314455764" />
+      <entry key="S2" value="1.6354239354623294" />
+      <entry key="S5" value="1.8343722700945422" />
+      <entry key="S10" value="1.913659723558956" />
+      <entry key="S30" value="2.196623477981226" />
+      <entry key="S60" value="4.580288384258955" />
+      <entry key="M2" value="17.298764054525837" />
+      <entry key="M5" value="62.532265240470494" />
+      <entry key="M10" value="105.96184877620165" />
+      <entry key="M15" value="133.4449411574398" />
+      <entry key="M30" value="194.1367539798241" />
+      <entry key="H1" value="267.48344646679726" />
+      <entry key="H2" value="331.0908131942826" />
+      <entry key="H4" value="374.02203565100524" />
+      <entry key="D1" value="417.3682018922885" />
+      <entry key="W1" value="425.60285398943535" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo"><![CDATA[{
@@ -138,7 +138,7 @@
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "master",
     "junie.onboarding.icon.badge.shown": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",

@@ -2,6 +2,7 @@ using System.Reflection;
 using HarmonyLib;
 using I2.Loc;
 using ModModWebbed.API;
+using ModModWebbed.Examples;
 using ModModWebbed.Source.Patches;
 using ModModWebbed.UI;
 using Silk;
@@ -31,10 +32,15 @@ namespace ModModWebbed {
                 _harmony.PatchAll(typeof(MovementPatches.AirVelocity));
                 _harmony.PatchAll(typeof(MovementPatches.AirControl));
                 _harmony.PatchAll(typeof(MovementPatches.JumpForce));
+                _harmony.PatchAll(typeof(WeaponValues));
+                _harmony.PatchAll(typeof(WeaponCapacity));
                 _harmony.PatchAll(typeof(PerkChoices));
                 _harmony.PatchAll(typeof(DamagePatches));
                 _harmony.PatchAll(typeof(MenuVersionHint));
                 new EnhancedMovement().Register();
+                new DeepPockets().Register();
+                new Overclocked().Register();
+                new Superconductor().Register();
                 ModifierRuntime.Available = true;
             }
             catch {
@@ -63,6 +69,7 @@ namespace ModModWebbed {
             if (ModifierRuntime.Current != null)
                 ModifierRuntime.Current.Close();
             ModifierRegistry.Clear();
+            ExampleModifier.ReleaseIcon();
             _harmony.UnpatchSelf();
             _harmony = null;
         }

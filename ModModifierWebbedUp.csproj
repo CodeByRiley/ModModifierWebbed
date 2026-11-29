@@ -172,14 +172,15 @@
       <HintPath>./lib/UnityEngine.UI.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>./lib/Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Source/UI/Textures/*.png" LogicalName="ModModWebbed.UI.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Localization/**/*.json"
                       LogicalName="ModModWebbed.Localization.%(Filename)%(Extension)" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="Newtonsoft.Json" Version="14.0.1-beta2" />
   </ItemGroup>
   <Target Name="DeployMod" AfterTargets="Build">
     <Copy SourceFiles="$(TargetPath)"

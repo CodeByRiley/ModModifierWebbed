@@ -1,0 +1,12 @@
+{
+  "en": {
+    "Title": "Overclocked",
+    "Description": "Supported player weapons reload and cycle faster.",
+    "DescriptionPlus": "Adds another 20% to cycling speed."
+  },
+  "de": {
+    "Title": "Übertaktet",
+    "Description": "Unterstützte Spielerwaffen laden und feuern schneller.",
+    "DescriptionPlus": "Erhöht die Feuerrate um weitere 20 %."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "en": {
+    "Title": "Deep Pockets",
+    "Description": "New weapons hold 25% more ammunition.",
+    "DescriptionPlus": "Adds another 25% of starting capacity."
+  },
+  "de": {
+    "Title": "Tiefe Taschen",
+    "Description": "Neue Waffen haben 25 % mehr Munition.",
+    "DescriptionPlus": "Erhöht die Anfangskapazität um weitere 25 %."
+  }
+}
