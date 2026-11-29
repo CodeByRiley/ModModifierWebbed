@@ -13,7 +13,7 @@ a local wave game, press **Insert** to open the modifier menu.
   added.
 - Press **Insert** again to close the menu.
 
-Try the included **Enhanced Movement** modifier at level 1. It gives your spider 25% more ground movement force, a 25%
+With the optional examples enabled, try **Enhanced Movement** at level 1. It gives your spider 25% more ground movement force, a 25%
 higher ground speed cap, and 50% more jump force. Right-click it back to level 0 to feel the difference.
 
 Custom modifiers run in wave mode, offline or on a local host playing alone. When a remote player joins, the mod removes
@@ -64,7 +64,7 @@ level-change callback with `builder.WithBehaviour(...)` in `Configure`.
 `Title`, `Description`, and `DescriptionPlus` supply the fallback text. To translate them, return a `ModifierLocale`
 from your modifier’s `Locale` property. You can read a JSON file with `LocaleLoader.Load(path)` or bundle it with your
 mod and use `LocaleLoader.LoadEmbedded(assembly, resourceName)`. Enhanced Movement includes English and German
-examples. [Modifier implementation](Source/EnhancedMovement.cs) · [Translation file](Localization/enhancedMovement.json)
+examples. [Modifier implementation](Source/Examples/EnhancedMovement.cs) · [Translation file](Source/Examples/Localization/enhancedMovement.json)
 
 ## Build from source
 
@@ -86,3 +86,15 @@ The project targets .NET Framework 4.7.2. Before building, check the deployment 
 The project also copies the DLL into the author’s local SpiderHeck installation after each build. Update the `DeployMod`
 destination to your own `Silk/Mods` folder, or remove that target to keep builds
 local. [Project file](ModModifierWebbedUp.csproj)
+
+### Example modifiers
+
+The default build contains the framework and its testing UI. To include the twelve example modifiers and their English and German translations, build with the MSBuild property enabled:
+
+```powershell
+dotnet build ModModifierWebbedUp.sln -c Release -p:IncludeExamples=true
+```
+
+A subsequent build without the property deploys the framework-only DLL again. Third-party modifier registration is available in both builds.
+
+[Developer API reference, progression rules and callback coverage](docs/api-reference.md)
