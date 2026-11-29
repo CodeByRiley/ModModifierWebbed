@@ -5,7 +5,7 @@ using ModModWebbed.API;
 using UnityEngine;
 
 namespace ModModWebbed.API {
-    public class ModifierBuilder {
+    public partial class ModifierBuilder {
         private ModifierData _definition;
         private Action<Modifier, GameMode, int, int> _onChange;
         private IModifierBehaviour _behaviour;
@@ -180,7 +180,7 @@ namespace ModModWebbed.API {
         public Modifier Build() {
             ApplyLocale();
 
-            var modifier = new Modifier(Data);
+            var modifier = CreateModifier();
             _definition = null;
 
             return modifier;
@@ -191,7 +191,7 @@ namespace ModModWebbed.API {
 
             ApplyLocale();
 
-            var modifier = new Modifier(Data);
+            var modifier = CreateModifier();
 
             scope.Add(modifier, _onChange, _behaviour);
 
