@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeSettings">
+    <configurations />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="06394e82-ac98-4baa-a99c-4c92d458dd20" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Source/Patches/MovementPatches.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Main.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Main.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TemplateMod.csproj" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/Assembly-CSharp-firstpass.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lib/Assembly-CSharp-firstpass.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/Assembly-CSharp.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lib/Assembly-CSharp.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/Silk.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lib/Silk.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/Unity.Netcode.Runtime.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lib/Unity.Netcode.Runtime.dll" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="DpaMonitoringSettings">
+    <option name="firstShow" value="false" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JSON File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/a2abceb788104ee5a64f50edee6c9aefcf400/d6/8800ae40/Sprite.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/API/LocaleLoader.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/API/ModifierLocalization.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/API/Modifiers/Contexts/DamageContext.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/API/Modifiers/ModifierLocale.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/EnhancedMovement.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/GameplayPatches.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/Main.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/ModInfo.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/Patches/GameplayPatches.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/UI/ModifierMenu.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/Utilities/Mods.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/Utilities/SpriteLoader.cs" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000000000042" />
+      <entry key="S5" value="1.000001787283594" />
+      <entry key="S10" value="1.0013369137686714" />
+      <entry key="S30" value="1.1156454879742959" />
+      <entry key="S60" value="1.5424887307729147" />
+      <entry key="M2" value="3.1228777647896795" />
+      <entry key="M5" value="9.33418156668169" />
+      <entry key="M10" value="25.34417277946281" />
+      <entry key="M15" value="43.99259767628883" />
+      <entry key="M30" value="88.81206983616255" />
+      <entry key="H1" value="133.76676840941437" />
+      <entry key="H2" value="166.4701169649516" />
+      <entry key="H4" value="186.32671891703012" />
+      <entry key="D1" value="205.0079643958903" />
+      <entry key="W1" value="208.4242429801985" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="2.772976015038289E-286" />
+      <entry key="MS500" value="7.737296195472648E-58" />
+      <entry key="S2" value="5.274087195875592E-15" />
+      <entry key="S5" value="1.9447282478079854E-6" />
+      <entry key="S10" value="0.0013945985781293768" />
+      <entry key="S30" value="0.12259355587299864" />
+      <entry key="S60" value="0.5770651638117225" />
+      <entry key="M2" value="1.7670728013184622" />
+      <entry key="M5" value="4.090110712233254" />
+      <entry key="M10" value="6.865195950974494" />
+      <entry key="M15" value="9.92772915720876" />
+      <entry key="M30" value="17.95620762471136" />
+      <entry key="H1" value="26.641760567180516" />
+      <entry key="H2" value="33.21646870214017" />
+      <entry key="H4" value="37.28841153667729" />
+      <entry key="D1" value="41.16601962597428" />
+      <entry key="W1" value="41.879606444155826" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9201876506248751" />
+      <entry key="MS500" value="0.9835020740262483" />
+      <entry key="S2" value="0.9958497530944663" />
+      <entry key="S5" value="0.9983413533852253" />
+      <entry key="S10" value="1.0018227262401" />
+      <entry key="S30" value="1.2353034454964236" />
+      <entry key="S60" value="2.1098281877545375" />
+      <entry key="M2" value="4.87068050785429" />
+      <entry key="M5" value="13.403696161169774" />
+      <entry key="M10" value="32.19098122709886" />
+      <entry key="M15" value="53.902275228684175" />
+      <entry key="M30" value="106.75192277609608" />
+      <entry key="H1" value="160.39649606913673" />
+      <entry key="H2" value="199.6791318835889" />
+      <entry key="H4" value="223.6109619548645" />
+      <entry key="D1" value="246.1732195284618" />
+      <entry key="W1" value="250.30373838223963" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 3,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3MlSzCUGimWnbsxI95W7VSTQIjC" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Native Executable.Unnamed.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="Unnamed" type="RunNativeExe" factoryName="Native Executable" nameIsGenerated="true">
+      <option name="EXE_PATH" value="$PROJECT_DIR$/../../../../../SteamLibrary/steamapps/common/SpiderHeck/SpiderHeckApp.exe" />
+      <option name="PROGRAM_PARAMETERS" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../../../../SteamLibrary/steamapps/common/SpiderHeck" />
+      <option name="PASS_PARENT_ENVS" value="1" />
+      <option name="ENV_FILE_PATHS" value="" />
+      <option name="REDIRECT_INPUT_PATH" value="" />
+      <option name="MIXED_MODE_DEBUG" value="0" />
+      <method v="2">
+        <option name="Build Solution" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="06394e82-ac98-4baa-a99c-4c92d458dd20" name="Changes" comment="" />
+      <created>1795923922832</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795923922832</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
+  <component name="UnityProjectDiscoverer">
+    <option name="hasUnityReference" value="true" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.OperationCanceledException" breakIfHandledByOtherCode="false" displayValue="System.OperationCanceledException" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.Tasks.TaskCanceledException" breakIfHandledByOtherCode="false" displayValue="System.Threading.Tasks.TaskCanceledException" />
+          <option name="timeStamp" value="2" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
+          <option name="timeStamp" value="3" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

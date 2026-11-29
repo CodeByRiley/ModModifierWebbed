@@ -3,16 +3,16 @@
   <!-- Mod Info -->
   <PropertyGroup>
     <!-- Mod name -->
-    <Title>TemplateMod</Title>
+    <Title>ModModifierWebbedUp</Title>
 
     <!-- Version -->
     <Version>1.0.0</Version>
 
     <!-- Description -->
-    <Description>Template mod for silk!</Description>
+    <Description>Modifier Modifier but for Silk!</Description>
 
     <!-- Author -->
-    <Authors>Abstractmelon</Authors>
+    <Authors>CodeByRiley</Authors>
 
     <!-- Repository (Optional) -->
     <RepositoryUrl>https://github.com/SilkModding/SilkTemplateMod</RepositoryUrl>
@@ -25,10 +25,21 @@
 
     <!-- Target Framework -->
     <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>ModModWebbed</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="SilkLoader" Version="0.6.1" />
+    <!-- Compile against the loader-provided assemblies available in SpiderHeck. -->
+    <Reference Include="Silk">
+      <HintPath>./lib/Silk.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>./lib/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
   <!-- Assembly References -->
@@ -101,6 +112,10 @@
       <HintPath>./lib/MyScriptAssembly.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>./lib/UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>./lib/UnityEngine.CoreModule.dll</HintPath>
       <Private>false</Private>
@@ -159,8 +174,19 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="HarmonyX" Version="2.13.0" />
+    <EmbeddedResource Include="Source/UI/Textures/*.png" LogicalName="ModModWebbed.UI.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Localization/**/*.json"
+                      LogicalName="ModModWebbed.Localization.%(Filename)%(Extension)" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="14.0.1-beta2" />
+  </ItemGroup>
+  <Target Name="DeployMod" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)"
+          DestinationFolder="F:\SteamLibrary\steamapps\common\SpiderHeck\Silk\Mods"
+          OverwriteReadOnlyFiles="true" />
+
+    <Message Text="Copied $(TargetFileName) to SpiderHeck."
+             Importance="high" />
+  </Target>
 </Project>
-
-

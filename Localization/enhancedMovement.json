@@ -1,0 +1,12 @@
+{
+  "en": {
+    "Title": "Enhanced Movement",
+    "Description": "Increases movement speed and jump force.",
+    "DescriptionPlus": "Further increases movement speed."
+  },
+  "de": {
+    "Title": "Verbesserte Bewegung",
+    "Description": "Erhöht Bewegungsgeschwindigkeit und Sprungkraft.",
+    "DescriptionPlus": "Erhöht die Bewegungsgeschwindigkeit weiter."
+  }
+}
