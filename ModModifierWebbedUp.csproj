@@ -28,6 +28,7 @@
     <LangVersion>latest</LangVersion>
     <RootNamespace>ModModWebbed</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
+    <IncludeExamples Condition="'$(IncludeExamples)' == ''">false</IncludeExamples>
   </PropertyGroup>
 
   <ItemGroup>
@@ -179,7 +180,12 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Source/UI/Textures/*.png" LogicalName="ModModWebbed.UI.%(Filename)%(Extension)" />
-    <EmbeddedResource Include="Localization/**/*.json"
+  </ItemGroup>
+  <ItemGroup Condition="'$(IncludeExamples)' != 'true'">
+    <Compile Remove="Source/Examples/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(IncludeExamples)' == 'true'">
+    <EmbeddedResource Include="Source/Examples/Localization/**/*.json"
                       LogicalName="ModModWebbed.Localization.%(Filename)%(Extension)" />
   </ItemGroup>
   <Target Name="DeployMod" AfterTargets="Build">

@@ -1,0 +1,12 @@
+{
+  "en": {
+    "Title": "Glass Cannon",
+    "Description": "Cycle weapons faster, but lose protection sooner after a shield breaks.",
+    "DescriptionPlus": "Increases cycling speed and shortens shield immunity further."
+  },
+  "de": {
+    "Title": "Glaskanone",
+    "Description": "Waffen feuern schneller, aber der Schutz nach einem Schildbruch endet früher.",
+    "DescriptionPlus": "Erhöht die Feuerrate und verkürzt die Immunität weiter."
+  }
+}

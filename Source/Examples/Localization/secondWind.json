@@ -1,0 +1,12 @@
+{
+  "en": {
+    "Title": "Second Wind",
+    "Description": "Every three completed waves, grant living players a shield.",
+    "DescriptionPlus": "Reduces the number of waves needed by one."
+  },
+  "de": {
+    "Title": "Zweiter Atem",
+    "Description": "Alle drei abgeschlossenen Wellen erhalten lebende Spieler einen Schild.",
+    "DescriptionPlus": "Verringert die benötigte Anzahl an Wellen um eins."
+  }
+}

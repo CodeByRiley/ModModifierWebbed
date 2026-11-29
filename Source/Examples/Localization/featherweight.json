@@ -1,0 +1,12 @@
+{
+  "en": {
+    "Title": "Featherweight",
+    "Description": "Fall more slowly and steer harder in midair.",
+    "DescriptionPlus": "Further reduces airborne gravity and improves steering."
+  },
+  "de": {
+    "Title": "Federgewicht",
+    "Description": "Du fällst langsamer und kannst in der Luft besser lenken.",
+    "DescriptionPlus": "Verringert die Schwerkraft in der Luft und verbessert die Steuerung weiter."
+  }
+}

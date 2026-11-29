@@ -1,0 +1,12 @@
+{
+  "en": {
+    "Title": "Heavy Impact",
+    "Description": "Direct hits on enemies apply more knockback.",
+    "DescriptionPlus": "Adds another 25% to enemy hit force."
+  },
+  "de": {
+    "Title": "Schwerer Treffer",
+    "Description": "Direkte Treffer stoßen Gegner stärker zurück.",
+    "DescriptionPlus": "Erhöht die Rückstoßkraft um weitere 25 %."
+  }
+}

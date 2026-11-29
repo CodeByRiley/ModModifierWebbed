@@ -2,7 +2,6 @@ using System.Reflection;
 using HarmonyLib;
 using I2.Loc;
 using ModModWebbed.API;
-using ModModWebbed.Examples;
 using ModModWebbed.Source.Patches;
 using ModModWebbed.UI;
 using Silk;
@@ -11,10 +10,13 @@ using UnityEngine;
 
 namespace ModModWebbed {
     [SilkMod(ModInfo.Name, new[] { ModInfo.Author }, ModInfo.Version, "0.7.0", ModInfo.Id, 1)]
-    public class ModModWebbed : SilkMod {
+    public partial class ModModWebbed : SilkMod {
         // Silk calls Initialize on a managed instance before attaching a separate Unity component.
         private static Harmony _harmony;
         private static ModifierMenu _menu;
+
+        partial void RegisterExamples();
+        partial void ReleaseExamples();
 
         public override void Initialize() {
             if (_harmony != null)
@@ -60,13 +62,7 @@ namespace ModModWebbed {
                 _harmony.PatchAll(typeof(SurvivalValues.WeaponDelay));
                 _harmony.PatchAll(typeof(SurvivalValues.Reward));
                 _harmony.PatchAll(typeof(MenuVersionHint));
-                new EnhancedMovement().Register();
-                new DeepPockets().Register();
-                new Overclocked().Register();
-                new Superconductor().Register();
-                new BulletTime().Register();
-                new Ricochet().Register();
-                new ElasticWebbing().Register();
+                RegisterExamples();
                 ModifierRuntime.Available = true;
             }
             catch {
@@ -95,7 +91,8 @@ namespace ModModWebbed {
             if (ModifierRuntime.Current != null)
                 ModifierRuntime.Current.Close();
             ModifierRegistry.Clear();
-            ExampleModifier.ReleaseIcon();
+            ModifierLocalization.Clear();
+            ReleaseExamples();
             _harmony.UnpatchSelf();
             _harmony = null;
         }

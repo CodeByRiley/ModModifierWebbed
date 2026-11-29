@@ -1,0 +1,12 @@
+{
+  "en": {
+    "Title": "Chain Reaction",
+    "Description": "Explosions reach 15% farther.",
+    "DescriptionPlus": "Adds another 15% to blast radii."
+  },
+  "de": {
+    "Title": "Kettenreaktion",
+    "Description": "Explosionen reichen 15 % weiter.",
+    "DescriptionPlus": "Erhöht die Explosionsradien um weitere 15 %."
+  }
+}
